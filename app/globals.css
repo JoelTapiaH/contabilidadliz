@@ -38,3 +38,16 @@ h1, h2, h3 { font-family: var(--font-titulo); }
 @utility boton-primario {
   @apply boton bg-acento text-white hover:brightness-110;
 }
+
+@utility entrada {
+  @apply min-h-11 w-full rounded-lg border border-borde bg-white px-3 text-base font-normal outline-none focus:border-acento focus:ring-2 focus:ring-acento/20;
+}
+@utility boton-secundario {
+  @apply boton border border-borde bg-white text-texto hover:bg-fondo;
+}
+@utility aviso-error {
+  @apply rounded-lg border border-alerta/30 bg-alerta/5 px-3 py-2 text-sm text-alerta;
+}
+@utility aviso-ok {
+  @apply rounded-lg border border-acento/30 bg-acento/5 px-3 py-2 text-sm text-acento;
+}
