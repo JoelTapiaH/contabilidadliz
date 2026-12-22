@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Colores y letras del mockup */
+@theme {
+  --color-fondo: #F4F7F7;
+  --color-borde: #E1E7E8;
+  --color-menu: #0B3B40;
+  --color-acento: #0B6E75;
+  --color-alerta: #B3261E;
+  --color-ambar: #E0A526;
+  --color-texto: #14282A;
+  --color-suave: #5B6F71;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-titulo: var(--font-space-grotesk), var(--font-inter), sans-serif;
+
+  --radius-tarjeta: 12px;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 { font-family: var(--font-titulo); }
+
+/* Montos alineados en tablas */
+.cifra { font-variant-numeric: tabular-nums; }
+
+@utility tarjeta {
+  @apply bg-white border border-borde rounded-tarjeta;
+}
+/* Botones de 44 px mínimo, pensados para el celular */
+@utility boton {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-medium;
+}
+@utility boton-primario {
+  @apply boton bg-acento text-white hover:brightness-110;
+}
