@@ -8,8 +8,9 @@
   --color-acento: #0B6E75;
   --color-alerta: #B3261E;
   --color-ambar: #E0A526;
-  --color-texto: #14282A;
-  --color-suave: #5B6F71;
+  --color-linea: #C9D3D5;
+  --color-texto: #12202A;
+  --color-suave: #5A6872;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-titulo: var(--font-space-grotesk), var(--font-inter), sans-serif;
@@ -40,10 +41,10 @@ h1, h2, h3 { font-family: var(--font-titulo); }
 }
 
 @utility entrada {
-  @apply min-h-11 w-full rounded-lg border border-borde bg-white px-3 text-base font-normal outline-none focus:border-acento focus:ring-2 focus:ring-acento/20;
+  @apply min-h-11 w-full rounded-lg border border-linea bg-white px-3 text-base font-normal outline-none focus:border-acento focus:ring-2 focus:ring-acento/20;
 }
 @utility boton-secundario {
-  @apply boton border border-borde bg-white text-texto hover:bg-fondo;
+  @apply boton border border-linea bg-white text-texto hover:bg-fondo;
 }
 @utility aviso-error {
   @apply rounded-lg border border-alerta/30 bg-alerta/5 px-3 py-2 text-sm text-alerta;
@@ -51,3 +52,12 @@ h1, h2, h3 { font-family: var(--font-titulo); }
 @utility aviso-ok {
   @apply rounded-lg border border-acento/30 bg-acento/5 px-3 py-2 text-sm text-acento;
 }
+
+/* Tablas */
+@utility tabla {
+  @apply w-full border-separate border-spacing-0 text-sm;
+  & th, & td { @apply border-b border-borde px-2 py-2.5 text-left align-top; }
+  & thead th { @apply font-semibold text-suave whitespace-nowrap; }
+  & tbody tr:last-child td, & tbody tr:last-child th { @apply border-b-0; }
+}
+@utility num { @apply text-right whitespace-nowrap; font-variant-numeric: tabular-nums; }

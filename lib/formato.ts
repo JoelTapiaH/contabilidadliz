@@ -59,3 +59,35 @@ export function formatoMes(iso: string, corto = false): string {
   const nombre = MESES[Number(m) - 1]
   return `${corto ? nombre.slice(0, 3) : nombre} ${a}`
 }
+
+/** Primer día del mes de una fecha «aaaa-mm-dd» → «aaaa-mm-01». */
+export const inicioMes = (iso: string) => `${iso.slice(0, 7)}-01`
+
+/** Suma meses a «aaaa-mm-01». */
+export function sumarMeses(mes: string, n: number): string {
+  const [a, m] = mes.split('-').map(Number)
+  const f = new Date(Date.UTC(a, m - 1 + n, 1))
+  return `${f.getUTCFullYear()}-${String(f.getUTCMonth() + 1).padStart(2, '0')}-01`
+}
+
+/** Último día del mes de «aaaa-mm-01». */
+export function finMes(mes: string): string {
+  const [a, m] = mes.split('-').map(Number)
+  return new Date(Date.UTC(a, m, 0)).toISOString().slice(0, 10)
+}
+
+/** Días entre dos fechas «aaaa-mm-dd» (b − a). */
+export function diasEntre(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000)
+}
+
+/** Lee ?mes=aaaa-mm-01 (o el mes actual en Lima). */
+export function mesDeParametro(v: string | string[] | undefined): string {
+  const t = Array.isArray(v) ? v[0] : v
+  return t && /^\d{4}-\d{2}-01$/.test(t) ? t : inicioMes(hoyLima())
+}
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+export const diaSemana = (iso: string) => DIAS[new Date(`${iso}T12:00:00Z`).getUTCDay()]
+
+export const n = (v: unknown) => Number(v ?? 0)

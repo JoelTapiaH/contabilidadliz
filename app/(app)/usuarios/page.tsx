@@ -31,8 +31,8 @@ export default async function Usuarios() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="flex flex-col gap-3">
-          {(perfiles as Perfil[] | null)?.length ? null : <p className="tarjeta p-5 text-suave">Todavía no hay accesos.</p>}
-          {(perfiles as Perfil[] | null)?.map((p) => {
+          {(perfiles as unknown as Perfil[] | null)?.length ? null : <p className="tarjeta p-5 text-suave">Todavía no hay accesos.</p>}
+          {(perfiles as unknown as Perfil[] | null)?.map((p) => {
             const u = usuarios.get(p.user_id)
             const pendiente = Boolean(u?.app_metadata?.debe_cambiar_clave)
             return (

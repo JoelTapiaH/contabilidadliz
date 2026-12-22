@@ -17,7 +17,7 @@ export const yo = cache(async (): Promise<Yo | null> => {
     .eq('user_id', user.id)
     .maybeSingle()
   if (!data?.activo) return null
-  return { ...(data as Perfil), email: user.email ?? '', debeCambiarClave: Boolean(user.app_metadata?.debe_cambiar_clave) }
+  return { ...(data as unknown as Perfil), email: user.email ?? '', debeCambiarClave: Boolean(user.app_metadata?.debe_cambiar_clave) }
 })
 
 /** Página para cualquier persona con acceso. */

@@ -22,7 +22,7 @@ function Enlaces({ items, alElegir }: { items: ItemMenu[]; alElegir?: () => void
             <Link
               href={i.href}
               onClick={alElegir}
-              className={`flex min-h-11 items-center rounded-lg px-3 ${activo ? 'bg-white/15 font-medium text-white' : 'text-white/80 hover:bg-white/10'}`}
+              className={`flex min-h-11 items-center rounded-lg px-3 ${activo ? 'bg-fondo font-semibold text-menu' : 'font-medium text-[#CFE4E5] hover:bg-[#145057] hover:text-white'}`}
             >
               {i.texto}
             </Link>
