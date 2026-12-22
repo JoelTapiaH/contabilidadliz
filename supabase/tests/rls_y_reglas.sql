@@ -34,6 +34,13 @@ end $$;
 
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
+-- Saldos y conteos antes de las pruebas (la base puede tener datos reales)
+create temp table ini as
+  select (select saldo from public.v_saldos where codigo = 'bcp') as bcp,
+         (select count(*) from public.movimientos) as movimientos,
+         (select count(*) from public.clientes) as clientes;
+grant select on ini to authenticated, anon;
+
 -- Personas de prueba -------------------------------------------------------
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@prueba'),
@@ -64,7 +71,7 @@ select pg_temp.igual((select count(*) from public.movimientos
                      'el movimiento guarda quién lo registró');
 select pg_temp.igual((select saldo from public.v_saldos where codigo='cc_marisol'), 500,
                      'caja chica Marisol queda con 500 por rendir');
-select pg_temp.igual((select saldo from public.v_saldos where codigo='bcp'), -500,
+select pg_temp.igual((select saldo from public.v_saldos where codigo='bcp') - (select bcp from ini), -500,
                      'el banco baja 500');
 select pg_temp.igual((select count(*) from public.v_saldos), 5,
                      'admin ve las 5 cuentas activas');
@@ -151,8 +158,8 @@ select pg_temp.igual((select count(*) from public.v_saldos), 1, 'Alipio solo ve 
 -- 5. Lectura (dueña): ve todo, no cambia nada
 -- ---------------------------------------------------------------------
 select pg_temp.como('00000000-0000-0000-0000-00000000000d');
-select pg_temp.igual((select count(*) from public.movimientos), 3, 'la dueña ve todos los movimientos');
-select pg_temp.igual((select count(*) from public.clientes), 11, 'la dueña ve los 11 clientes');
+select pg_temp.igual((select count(*) from public.movimientos) - (select movimientos from ini), 3, 'la dueña ve todos los movimientos');
+select pg_temp.igual((select count(*) from public.clientes), (select clientes from ini), 'la dueña ve todos los clientes');
 select pg_temp.debe_fallar($$insert into public.clientes (nombre,tipo) values ('X','b2c')$$,
   'la dueña no puede registrar');
 update public.cuentas set saldo_inicial = 999;
@@ -194,12 +201,13 @@ select pg_temp.debe_fallar($$update public.movimientos set anulado=false where d
 
 -- Nada se borra, ni siquiera el admin ni el servidor
 delete from public.movimientos;
-select pg_temp.igual((select count(*) from public.movimientos), 3, 'el admin no borra desde la app');
+select pg_temp.igual((select count(*) from public.movimientos) - (select movimientos from ini), 3, 'el admin no borra desde la app');
 reset role;
 select pg_temp.debe_fallar('delete from public.movimientos', 'el servidor tampoco puede borrar movimientos');
 select pg_temp.debe_fallar('delete from public.cuentas', 'no se borran cuentas');
 select pg_temp.debe_fallar('delete from public.historial_cambios', 'no se borra el historial');
-select pg_temp.igual((select count(*) from public.historial_cambios where tabla='movimientos'), 2,
+select pg_temp.igual((select count(*) from public.historial_cambios where tabla='movimientos'
+                      and antes->>'detalle' in ('Lejía','Gas')), 2,
                      'el historial guarda la edición de Marisol y la anulación');
 
 -- ---------------------------------------------------------------------
